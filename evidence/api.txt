@@ -1,0 +1,11 @@
+2026-12-19T21:52:17+00:00
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort    10.100.242.97   <none>        80:31573/TCP   40s
+python-backend   ClusterIP   10.99.225.21    <none>        18473/TCP      115s
+<small>NGINX / PYTHON · FRONTEND V1</small>
+<h1>Kubernetes házi</h1>
+{"status":"ok"}
+{"application":"Kubernetes homework","message":"Hello from Python!"}
+     10 {"hostname":"python-backend-7dcc87dc7c-lhpfp","version":"1.0"}
+     10 {"hostname":"python-backend-7dcc87dc7c-m2k2m","version":"1.0"}
+{"calculation":"prime numbers","execution_time":2.0,"hostname":"python-backend-7dcc87dc7c-lhpfp","result":17129}

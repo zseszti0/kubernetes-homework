@@ -1,0 +1,234 @@
+---
+# Source: n6r1cwHW/templates/load-generator-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: n6r1cw
+data:
+  BACKEND_URL: "http://python-backend:18473"
+  REQUEST_INTERVAL: "1"
+  COMPUTE_DURATION: "5"
+  CONCURRENT_REQUESTS: "3"
+---
+# Source: n6r1cwHW/templates/nginx-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: n6r1cw
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        location / { try_files $uri $uri/ =404; }
+        location /api/ { proxy_pass http://python-backend:18473; }
+        location = /health { proxy_pass http://python-backend:18473; }
+    }
+    
+  index.html: |
+    <!doctype html>
+    <html lang="hu">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kubernetes házi</title>
+    <style>
+    body{background:#f1f5f9;color:#152743;font:17px/1.6 system-ui;margin:10vh auto;padding:0 6%;max-width:780px}
+    small{color:#087262;letter-spacing:.1em;font-weight:700}
+    h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:1rem 0}
+    a{display:inline-block;background:#086958;color:white;padding:.6em 1em;text-decoration:none;border-radius:8px;margin:.3em .2em .3em 0}
+    a:hover,a:focus{background:#133d54}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152743;padding:1.3em;color:#d4fcf2;border-radius:12px}
+    </style>
+    <main>
+    <small>NGINX / PYTHON · FRONTEND V2</small>
+    <h1>Kubernetes házi</h1>
+    <p>Kattints a Pod adataira többször, és figyeld, hogyan változik a kiszolgáló neve.</p>
+    <a href="/api/message">Üzenet</a>
+    <a href="/api/info">Pod adatai</a>
+    <a href="/api/compute?seconds=2">Prímszámítás · 2 mp</a>
+    <pre aria-live="polite">Itt jelenik meg a backend válasza.</pre>
+    </main>
+    <script>
+    const out = document.querySelector("pre");
+    for (const link of document.links) link.onclick = async event => {
+      event.preventDefault();
+      out.textContent = "Kérés folyamatban…";
+      try {
+        const response = await fetch(link.href, {cache:"no-store"});
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        out.textContent = JSON.stringify(await response.json(), null, 2);
+      } catch (error) { out.textContent = error.message; }
+    };
+    </script>
+    </html>
+---
+# Source: n6r1cwHW/templates/nginx-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-frontend
+  namespace: n6r1cw
+spec:
+  type: NodePort
+  selector: {app: nginx-frontend}
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 31573
+---
+# Source: n6r1cwHW/templates/python-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: n6r1cw
+spec:
+  type: ClusterIP
+  selector: {app: python-backend}
+  ports:
+    - port: 18473
+      targetPort: 5000
+---
+# Source: n6r1cwHW/templates/load-generator-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+  namespace: n6r1cw
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: python-load-generator}
+  template:
+    metadata:
+      labels: {app: python-load-generator}
+      annotations:
+        checksum/config: 50d8b9bfa91436a07ad12d1b68d4a8dcacdc076df63d6bc9aa44626b56d4054a
+    spec:
+      containers:
+        - name: generator
+          image: "shilika/python-homework:2.0"
+          env:
+            - name: APP_MODE
+              value: load-generator
+          envFrom:
+            - configMapRef:
+                name: load-generator-config
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+---
+# Source: n6r1cwHW/templates/nginx-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+  namespace: n6r1cw
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: nginx-frontend}
+  template:
+    metadata:
+      labels: {app: nginx-frontend}
+      annotations:
+        checksum/config: a845b77778ba3277f7b3bbf25e2ac3adaf58a3a90e754cb20777fdd7eae2d934
+    spec:
+      containers:
+        - name: nginx
+          image: "nginx:stable-alpine"
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 5
+          volumeMounts:
+            - name: web
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+            - name: web
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+              readOnly: true
+      volumes:
+        - name: web
+          configMap:
+            name: nginx-config
+---
+# Source: n6r1cwHW/templates/python-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  namespace: n6r1cw
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: python-backend}
+  template:
+    metadata:
+      labels: {app: python-backend}
+    spec:
+      containers:
+        - name: backend
+          image: "shilika/python-homework:2.0"
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_MODE
+              value: server
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          readinessProbe:
+            httpGet: {path: /health, port: 5000}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            httpGet: {path: /health, port: 5000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+---
+# Source: n6r1cwHW/templates/python-hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: python-hpa
+  namespace: n6r1cw
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: python-backend
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50

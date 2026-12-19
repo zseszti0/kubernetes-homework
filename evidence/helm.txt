@@ -1,0 +1,190 @@
+Release "webapp" does not exist. Installing it now.
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:03:00 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:03:00 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME  	NAMESPACE	REVISION	UPDATED                               	STATUS  	CHART         	APP VERSION
+webapp	n6r1cw   	1       	2026-12-19 23:03:00.96291163 +0000 UTC	deployed	n6r1cwHW-0.1.0	2.0        
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:03:00 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+USER-SUPPLIED VALUES:
+null
+COMPUTED VALUES:
+hpa:
+  maxReplicas: 5
+  minReplicas: 2
+  targetCPUUtilizationPercentage: 50
+loadGenerator:
+  config:
+    computeDuration: 5
+    concurrentRequests: 3
+    requestInterval: 1
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+nginx:
+  image: nginx:stable-alpine
+  replicas: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  service:
+    nodePort: 31573
+python:
+  image:
+    repository: shilika/python-homework
+    tag: "2.0"
+  replicas: 2
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  servicePort: 18473
+NAME                                       READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-67df54ddf4-npws7        1/1     Running   0          71s
+pod/python-backend-59f86467fd-5bjr4        1/1     Running   0          71s
+pod/python-backend-59f86467fd-6dl7w        1/1     Running   0          71s
+pod/python-backend-59f86467fd-nmjvq        1/1     Running   0          41s
+pod/python-backend-59f86467fd-vld7m        1/1     Running   0          26s
+pod/python-backend-59f86467fd-vwkxs        1/1     Running   0          41s
+pod/python-load-generator-79b777b7-qh4kd   1/1     Running   0          71s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.109.204.51   <none>        80:31573/TCP   72s
+service/python-backend   ClusterIP   10.109.226.76   <none>        18473/TCP      72s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           72s
+deployment.apps/python-backend          5/5     5            5           72s
+deployment.apps/python-load-generator   1/1     1            1           72s
+
+NAME                                             DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-67df54ddf4        1         1         1       71s
+replicaset.apps/python-backend-59f86467fd        5         5         5       71s
+replicaset.apps/python-load-generator-79b777b7   1         1         1       71s
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 173%/50%   2         5         5          71s
+NAME                                       READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-67df54ddf4-npws7        1/1     Running   0          85s
+pod/python-backend-59f86467fd-5bjr4        1/1     Running   0          85s
+pod/python-backend-59f86467fd-6dl7w        1/1     Running   0          85s
+pod/python-backend-59f86467fd-nmjvq        1/1     Running   0          55s
+pod/python-backend-59f86467fd-vld7m        1/1     Running   0          40s
+pod/python-backend-59f86467fd-vwkxs        1/1     Running   0          55s
+pod/python-load-generator-79b777b7-qh4kd   1/1     Running   0          85s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.109.204.51   <none>        80:31573/TCP   86s
+service/python-backend   ClusterIP   10.109.226.76   <none>        18473/TCP      86s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           86s
+deployment.apps/python-backend          5/5     5            5           86s
+deployment.apps/python-load-generator   1/1     1            1           86s
+
+NAME                                             DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-67df54ddf4        1         1         1       86s
+replicaset.apps/python-backend-59f86467fd        5         5         5       86s
+replicaset.apps/python-load-generator-79b777b7   1         1         1       86s
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 262%/50%   2         5         5          86s
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:07:41 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:07:41 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+REVISION	UPDATED                 	STATUS    	CHART         	APP VERSION	DESCRIPTION                              
+1       	Sat Dec 19 23:03:00 2026	superseded	n6r1cwHW-0.1.0	2.0        	Install complete                         
+2       	Sat Dec 19 23:07:07 2026	failed    	n6r1cwHW-0.1.0	2.0        	Upgrade "webapp" failed: context canceled
+3       	Sat Dec 19 23:07:41 2026	deployed  	n6r1cwHW-0.1.0	2.0        	Upgrade complete                         
+{"BACKEND_URL":"http://python-backend:18473","COMPUTE_DURATION":"5","CONCURRENT_REQUESTS":"3","REQUEST_INTERVAL":"12"}
+2026-12-19 23:07:57,011 HTTP 200 {"calculation":"prime numbers","execution_time":5.0,"hostname":"python-backend-59f86467fd-nmjvq","result":24120}
+2026-12-19 23:07:57,012 HTTP 200 {"calculation":"prime numbers","execution_time":5.0,"hostname":"python-backend-59f86467fd-nmjvq","result":23746}
+2026-12-19 23:08:09,024 url=http://python-backend:18473/api/compute interval=12 duration=5 concurrent=3
+2026-12-19 23:08:14,041 HTTP 200 {"calculation":"prime numbers","execution_time":5.0,"hostname":"python-backend-59f86467fd-6dl7w","result":39989}
+2026-12-19 23:08:14,057 HTTP 200 {"calculation":"prime numbers","execution_time":5.0,"hostname":"python-backend-59f86467fd-hbmp8","result":23279}
+2026-12-19 23:08:14,119 HTTP 200 {"calculation":"prime numbers","execution_time":5.052,"hostname":"python-backend-59f86467fd-hbmp8","result":25310}
+12
+{"status":"ok"}
+release "webapp" uninstalled
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/python-load-generator-688dc88f45-gr9x2   1/1     Terminating   0          2m5s
+NAME               DATA   AGE
+kube-root-ca.crt   1      100m
+NAME     STATUS   AGE
+n6r1cw   Active   100m
+Release "webapp" does not exist. Installing it now.
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:09:57 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME: webapp
+LAST DEPLOYED: Sat Dec 19 23:09:57 2026
+NAMESPACE: n6r1cw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME  	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+webapp	n6r1cw   	1       	2026-12-19 23:09:57.698651641 +0000 UTC	deployed	n6r1cwHW-0.1.0	2.0        
+NAME                                     READY   STATUS    RESTARTS   AGE
+nginx-frontend-67df54ddf4-hg6r4          1/1     Running   0          31s
+python-backend-59f86467fd-6hhz4          1/1     Running   0          31s
+python-backend-59f86467fd-9km9g          1/1     Running   0          31s
+python-load-generator-688dc88f45-cnq9z   1/1     Running   0          31s
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort    10.99.3.36      <none>        80:31573/TCP   31s
+python-backend   ClusterIP   10.109.86.161   <none>        18473/TCP      31s
+curl: (22) The requested URL returned error: 504
+curl: (22) The requested URL returned error: 504
+NAME  	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+webapp	n6r1cw   	1       	2026-12-19 23:09:57.698651641 +0000 UTC	deployed	n6r1cwHW-0.1.0	2.0        
+NAME                                     READY   STATUS    RESTARTS   AGE
+nginx-frontend-5dfb8c5fc6-x5db7          1/1     Running   0          26s
+python-backend-59f86467fd-6hhz4          1/1     Running   0          13m
+python-backend-59f86467fd-9km9g          1/1     Running   0          13m
+python-backend-59f86467fd-bl5qg          1/1     Running   0          12m
+python-backend-59f86467fd-m9rj7          1/1     Running   0          12m
+python-backend-59f86467fd-wp5sv          1/1     Running   0          12m
+python-load-generator-688dc88f45-cnq9z   1/1     Running   0          13m
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort    10.99.3.36      <none>        80:31573/TCP   13m
+python-backend   ClusterIP   10.109.86.161   <none>        18473/TCP      13m
+{"application":"Kubernetes homework","message":"Hello from Python v2!"}
+{"status":"ok"}

@@ -1,0 +1,9 @@
+*.pem
+*.key
+.env
+.kube/
+kubeconfig*
+__pycache__/
+*.pyc
+*.tar.gz
+*.zip

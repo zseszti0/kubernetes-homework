@@ -1,0 +1,61 @@
+<small>NGINX / PYTHON · FRONTEND V1</small>
+<small>NGINX / PYTHON · FRONTEND V1</small>
+<small>NGINX / PYTHON · FRONTEND V2</small>
+{"application":"Kubernetes homework","message":"Hello from Python!"}
+{"hostname":"python-backend-7dcc87dc7c-gt72n","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-7dcc87dc7c   2         2         2       63m
+deployment.apps/python-backend image updated
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   1         0         0       1s
+python-backend-7dcc87dc7c   2         2         2       63m
+{"hostname":"python-backend-7dcc87dc7c-gt72n","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   1         1         0       3s
+python-backend-7dcc87dc7c   2         2         2       63m
+{"hostname":"python-backend-7dcc87dc7c-wmrtq","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   1         1         0       5s
+python-backend-7dcc87dc7c   2         2         2       63m
+{"hostname":"python-backend-7dcc87dc7c-gt72n","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   1         1         0       7s
+python-backend-7dcc87dc7c   2         2         2       63m
+{"hostname":"python-backend-7dcc87dc7c-wmrtq","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   1         1         0       9s
+python-backend-7dcc87dc7c   2         2         2       63m
+{"hostname":"python-backend-7dcc87dc7c-gt72n","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   2         1         1       11s
+python-backend-7dcc87dc7c   1         2         2       63m
+curl: (22) The requested URL returned error: 502
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   2         2         1       14s
+python-backend-7dcc87dc7c   1         1         1       63m
+{"hostname":"python-backend-7dcc87dc7c-wmrtq","version":"1.0"}
+NAME                        DESIRED   CURRENT   READY   AGE
+python-backend-59f86467fd   2         2         1       16s
+python-backend-7dcc87dc7c   1         1         1       63m
+{"hostname":"python-backend-59f86467fd-92mbb","version":"2.0"}
+Waiting for deployment "python-backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "python-backend" rollout to finish: 1 old replicas are pending termination...
+deployment "python-backend" successfully rolled out
+deployment.apps/python-backend 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+{"application":"Kubernetes homework","message":"Hello from Python v2!"}
+NAME                    IMAGE
+nginx-frontend          nginx:stable-alpine
+python-backend          shilika/python-homework:2.0
+python-load-generator   shilika/python-homework:2.0
+NAME                    IMAGE
+nginx-frontend          nginx:stable-alpine
+python-backend          shilika/python-homework:2.0
+python-load-generator   shilika/python-homework:2.0
+NAME                    IMAGE
+nginx-frontend          nginx:stable-alpine
+python-backend          shilika/python-homework:2.0
+python-load-generator   shilika/python-homework:2.0

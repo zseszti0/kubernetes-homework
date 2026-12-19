@@ -1,0 +1,74 @@
+configmap/load-generator-config configured
+deployment.apps/python-load-generator restarted
+Waiting for deployment "python-load-generator" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "python-load-generator" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "python-load-generator" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "python-load-generator" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "python-load-generator" rollout to finish: 0 of 1 updated replicas are available...
+deployment "python-load-generator" successfully rolled out
+{"BACKEND_URL":"http://python-backend:18473","COMPUTE_DURATION":"1","CONCURRENT_REQUESTS":"2","REQUEST_INTERVAL":"5"}
+2026-12-19T22:16:35+00:00
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 43%/50%   2         5         5          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           26m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-75f9c48756-gmm4c          1m           7Mi             
+python-backend-7dcc87dc7c-lhpfp          30m          41Mi            
+python-backend-7dcc87dc7c-m2k2m          2m           41Mi            
+python-backend-7dcc87dc7c-mfkkj          1m           40Mi            
+python-backend-7dcc87dc7c-wmrtq          88m          40Mi            
+python-backend-7dcc87dc7c-wzmr5          31m          41Mi            
+python-load-generator-774bfdc4b7-k5cjd   2m           27Mi            
+2026-12-19T22:16:50+00:00
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 30%/50%   2         5         5          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           26m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-75f9c48756-gmm4c          1m           7Mi             
+python-backend-7dcc87dc7c-lhpfp          2m           41Mi            
+python-backend-7dcc87dc7c-m2k2m          59m          41Mi            
+python-backend-7dcc87dc7c-mfkkj          29m          40Mi            
+python-backend-7dcc87dc7c-wmrtq          10m          40Mi            
+python-backend-7dcc87dc7c-wzmr5          2m           41Mi            
+python-load-generator-774bfdc4b7-k5cjd   2m           27Mi            
+2026-12-19T22:17:05+00:00
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 20%/50%   2         5         5          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           26m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-75f9c48756-gmm4c          1m           7Mi             
+python-backend-7dcc87dc7c-lhpfp          32m          41Mi            
+python-backend-7dcc87dc7c-m2k2m          1m           41Mi            
+python-backend-7dcc87dc7c-mfkkj          1m           40Mi            
+python-backend-7dcc87dc7c-wmrtq          2m           40Mi            
+python-backend-7dcc87dc7c-wzmr5          38m          41Mi            
+python-load-generator-774bfdc4b7-k5cjd   2m           27Mi            
+2026-12-19T22:17:21+00:00
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 14%/50%   2         5         5          10m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           26m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-75f9c48756-gmm4c          1m           7Mi             
+python-backend-7dcc87dc7c-lhpfp          32m          41Mi            
+python-backend-7dcc87dc7c-m2k2m          38m          41Mi            
+python-backend-7dcc87dc7c-mfkkj          35m          40Mi            
+python-backend-7dcc87dc7c-wmrtq          33m          40Mi            
+python-backend-7dcc87dc7c-wzmr5          2m           41Mi            
+python-load-generator-774bfdc4b7-k5cjd   2m           27Mi            
+2026-12-19T22:17:36+00:00
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 28%/50%   2         5         5          11m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           27m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-75f9c48756-gmm4c          1m           7Mi             
+python-backend-7dcc87dc7c-lhpfp          64m          41Mi            
+python-backend-7dcc87dc7c-m2k2m          38m          41Mi            
+python-backend-7dcc87dc7c-mfkkj          1m           40Mi            
+python-backend-7dcc87dc7c-wmrtq          85m          40Mi            
+python-backend-7dcc87dc7c-wzmr5          30m          41Mi            
+python-load-generator-774bfdc4b7-k5cjd   2m           27Mi            
